@@ -19,6 +19,7 @@
   "author": "siva kella",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^17.2.3",
     "node": "^20.19.6",
     "xlsx": "^0.18.5"
   },

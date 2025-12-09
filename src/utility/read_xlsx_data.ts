@@ -2,10 +2,10 @@ import * as XLSX from 'xlsx';
 import * as path from 'path';
 import * as fs from 'fs';
 import { DEFAULT_VALUES, FILE_EXTENSIONS, DEFAULT_SHEET_NAME } from '../constants';
+import { loadConfig } from '../../config_loader';
 
-// Load and export configuration
-const configPath = path.resolve(__dirname, '../../config.json');
-export const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+// Load and export configuration via centralized loader (supports env interpolation)
+export const config = loadConfig();
 
 /**
  * Processes Excel row data: trims values and replaces empty with "NO"
@@ -15,7 +15,7 @@ function processExcelData(jsonData: any[]): any[] {
     const processedRow: any = {};
     for (const key in row) {
       let value = row[key];
-      
+
       // Convert to string, trim, and replace empty with "NO"
       if (value !== null && value !== undefined) {
         value = String(value).trim();
@@ -31,7 +31,7 @@ function processExcelData(jsonData: any[]): any[] {
  */
 function readTextFile(filePath: string): any {
   const content = fs.readFileSync(filePath, 'utf-8');
-  
+
   // Try JSON first, then JavaScript eval
   try {
     return JSON.parse(content);
@@ -51,23 +51,23 @@ export function readFileToJson(filePath: string): any {
   }
 
   const fileExtension = path.extname(filePath).toLowerCase();
-  
+
   if (fileExtension === FILE_EXTENSIONS.TXT) {
     return readTextFile(filePath);
   }
-  
+
   if (fileExtension === FILE_EXTENSIONS.XLSX || fileExtension === FILE_EXTENSIONS.XLS) {
     const workbook = XLSX.readFile(filePath);
     const allSheets: any = {};
-    
+
     workbook.SheetNames.forEach((sheetName) => {
       const worksheet = workbook.Sheets[sheetName];
       const jsonData = XLSX.utils.sheet_to_json(worksheet);
       allSheets[sheetName] = processExcelData(jsonData);
     });
-    
+
     return allSheets;
   }
-  
+
   throw new Error(`Unsupported file format: ${fileExtension}. Supported: .xlsx, .xls, .txt`);
 }

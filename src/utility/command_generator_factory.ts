@@ -1,17 +1,17 @@
-import { config } from './read_xlsx_data';
+import { loadConfig } from '../../config_loader';
 import { getAccessRequestsFromExcel, parseAccessRequest } from './access_request_parser';
 import * as fs from 'fs';
 import * as path from 'path';
-import { 
-  ENVIRONMENTS, 
-  ENVIRONMENT_URL_MAP, 
-  BASE_URL, 
-  EXCLUDED_EMAIL_DOMAIN, 
-  DHC_COMMANDS, 
-  OUTPUT_FILES, 
-  LOG_MESSAGES, 
-  EXCEL_COLUMNS, 
-  SEPARATORS 
+import {
+  ENVIRONMENTS,
+  ENVIRONMENT_URL_MAP,
+  BASE_URL,
+  EXCLUDED_EMAIL_DOMAIN,
+  DHC_COMMANDS,
+  OUTPUT_FILES,
+  LOG_MESSAGES,
+  EXCEL_COLUMNS,
+  SEPARATORS
 } from '../constants';
 
 /**
@@ -42,6 +42,7 @@ function getEnvironmentUrl(environment: string): string {
  * Generic command generator function
  */
 export function generateCommands(commandType: CommandType): void {
+  const config = loadConfig();
   const configs: Record<CommandType, CommandConfig> = {
     'evaluate': {
       type: 'evaluate',
@@ -82,7 +83,7 @@ export function generateCommands(commandType: CommandType): void {
     accessRequests.forEach((request: any) => {
       const requestData = parseAccessRequest(request);
       const shouldExclude = cmdConfig.excludeAnalogEmails && requestData.email.endsWith(EXCLUDED_EMAIL_DOMAIN);
-      
+
       if (!shouldExclude && !uniqueEmailData.has(requestData.email)) {
         uniqueEmailData.set(requestData.email, { requestData, request });
       }
@@ -96,18 +97,18 @@ export function generateCommands(commandType: CommandType): void {
       switch (commandType) {
         case 'evaluate':
           return `${cmdConfig.commandPrefix} --user-name ${requestData.email}|jq`;
-        
+
         case 'register':
           return `${cmdConfig.commandPrefix} ${requestData.email}|jq`;
-        
+
         case 'invite':
           const userName = request[EXCEL_COLUMNS.NAME] || request[EXCEL_COLUMNS.USER_NAME] || requestData.email.split(SEPARATORS.AT)[0];
           const environmentUrl = getEnvironmentUrl(requestData.environment);
           return `${cmdConfig.commandPrefix} -e ${requestData.email} -n "${userName}" -r ${environmentUrl} | jq`;
-        
+
         case 'get-user':
           return `${cmdConfig.commandPrefix} ${requestData.email}`;
-        
+
         default:
           return '';
       }

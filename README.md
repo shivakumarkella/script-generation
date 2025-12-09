@@ -55,6 +55,32 @@ This system automates the generation of dhc-utils commands by:
    ```
 
 2. **Install dependencies**:
+
+   ## .env Sample
+
+   Create a `.env` file at the project root to provide the referenced environment variables used in `config.json`. Example `.env`:
+
+   ```dotenv
+   # Input file
+   INPUT_ACCESS_REQUEST=./input_files/access_request_file/access_request.xlsx
+
+   # Role templates
+   ROLE_TEMPLATE_DEV=./input_files/role_templates/Dev_role_templates.txt
+   ROLE_TEMPLATE_PILOT=./input_files/role_templates/Pilot.txt
+   ROLE_TEMPLATE_PROD=./input_files/role_templates/Production_role_templates.txt
+   ROLE_TEMPLATE_QA=./input_files/role_templates/QA_role_templates.txt
+   ROLE_TEMPLATE_QA2=./input_files/role_templates/QA2_role_templates.txt
+   ROLE_TEMPLATE_SYSQA=./input_files/role_templates/SysQA_role_templates.txt
+
+   # Output directory
+   OUTPUT_DIRECTORY=./output_files
+   ```
+
+   Notes:
+   - Paths may be absolute or relative to the project root.
+   - On Windows, backslashes are supported and will be handled by the loader.
+   - Keep `.env` out of version control if it contains sensitive or environment-specific paths.
+
    ```bash
    npm install
    ```
@@ -66,23 +92,25 @@ This system automates the generation of dhc-utils commands by:
 
 ## ⚙️ Configuration
 
-The system uses `config.json` for environment-specific paths. No manual changes needed unless adding new environments.
+The system uses `config.json` for environment-specific paths. Configuration is loaded by `config_loader.ts`, which supports `${ENV_VAR}` interpolation from a `.env` file (place environment-specific paths in `.env` and reference them in `config.json`). No manual changes are needed unless adding new environments.
 
-**Default Configuration**:
+**Default Configuration** (supports `${ENV_VAR}` placeholders resolved from `.env`):
 ```json
 {
-  "inputFiles": {
-    "accessRequest": "./input_files/access_request_file/access_request.xlsx",
-    "roleTemplates": {
-      "Dev": "./input_files/role_templates/Dev_role_templates.txt",
-      "Pilot": "./input_files/role_templates/Pilot.txt",
-      "Production": "./input_files/role_templates/Production_role_templates.txt",
-      "QA": "./input_files/role_templates/QA_role_templates.txt",
-      "QA2": "./input_files/role_templates/QA2_role_templates.txt",
-      "SysQA": "./input_files/role_templates/SysQA_role_templates.txt"
-    }
-  },
-  "outputDir": "./output_files"
+   "inputFiles": {
+      "accessRequest": "${INPUT_ACCESS_REQUEST}",
+      "roleTemplates": {
+         "dev": "${ROLE_TEMPLATE_DEV}",
+         "pilot": "${ROLE_TEMPLATE_PILOT}",
+         "production": "${ROLE_TEMPLATE_PROD}",
+         "qa": "${ROLE_TEMPLATE_QA}",
+         "qa2": "${ROLE_TEMPLATE_QA2}",
+         "sysQa": "${ROLE_TEMPLATE_SYSQA}"
+      }
+   },
+   "outputFiles": {
+      "directory": "${OUTPUT_DIRECTORY}"
+   }
 }
 ```
 
@@ -242,6 +270,7 @@ The system implements a **three-tier logging system**:
 ```
 dhc-utils-script-generation/
 ├── config.json                          # Environment configuration
+├── config_loader.ts                     # TypeScript loader that reads `config.json` and interpolates `.env` vars
 ├── package.json                         # npm scripts and dependencies
 ├── tsconfig.json                        # TypeScript configuration
 ├── README.md                            # This file
@@ -361,7 +390,7 @@ dhc-utils auth get-user john.doe@example.com
 ### Processing Flow
 
 1. **Initialization**
-   - Loads configuration from `config.json`
+   - Loads configuration from `config.json` via `config_loader.ts` (supports `${ENV_VAR}` placeholders resolved from a `.env` file)
    - Initializes logging system
    - Clears previous logs
 

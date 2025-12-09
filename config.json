@@ -1,16 +1,16 @@
 {
   "inputFiles": {
-    "accessRequest": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\input_files\\access_request_file\\access_request.xlsx",
+    "accessRequest": "${INPUT_ACCESS_REQUEST}",
     "roleTemplates": {
-      "dev": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\input_files\\role_templates\\Dev_role_templates.txt",
-      "pilot": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\input_files\\role_templates\\Pilot.txt",
-      "production": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\input_files\\role_templates\\Production_role_templates.txt",
-      "qa": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\input_files\\role_templates\\QA_role_templates.txt",
-      "qa2": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\input_files\\role_templates\\QA2_role_templates.txt",
-      "sysQa": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\input_files\\role_templates\\SysQA_role_templates.txt"
+      "dev": "${ROLE_TEMPLATE_DEV}",
+      "pilot": "${ROLE_TEMPLATE_PILOT}",
+      "production": "${ROLE_TEMPLATE_PROD}",
+      "qa": "${ROLE_TEMPLATE_QA}",
+      "qa2": "${ROLE_TEMPLATE_QA2}",
+      "sysQa": "${ROLE_TEMPLATE_SYSQA}"
     }
   },
   "outputFiles": {
-    "directory": "C:\\Users\\kella\\NodejsPractice\\script-generation-main\\output_files"
+    "directory": "${OUTPUT_DIRECTORY}"
   }
 }
