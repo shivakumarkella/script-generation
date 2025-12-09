@@ -1,0 +1,9 @@
+dhc-utils user register -u kathy.lehr@hicuityhealth.com|jq
+
+dhc-utils user register -u romona.green@hicuityhealth.com|jq
+
+dhc-utils user register -u daneen.gramz@hicuityhealth.com|jq
+
+dhc-utils user register -u emily.hogancamp@hicuityhealth.com|jq
+
+dhc-utils user register -u tracy.reeder@hicuityhealth.com|jq

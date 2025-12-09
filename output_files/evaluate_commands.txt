@@ -1,0 +1,9 @@
+dhc-utils auth user-roles evaluate --user-name kathy.lehr@hicuityhealth.com|jq
+
+dhc-utils auth user-roles evaluate --user-name romona.green@hicuityhealth.com|jq
+
+dhc-utils auth user-roles evaluate --user-name daneen.gramz@hicuityhealth.com|jq
+
+dhc-utils auth user-roles evaluate --user-name emily.hogancamp@hicuityhealth.com|jq
+
+dhc-utils auth user-roles evaluate --user-name tracy.reeder@hicuityhealth.com|jq

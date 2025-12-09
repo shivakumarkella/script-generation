@@ -1,0 +1,30 @@
+{
+  "name": "dhc-utils-script-generation",
+  "version": "1.0.0",
+  "description": "We need to pass the user input excel sheet , based on the data in it will cerate the executable script to provide access to the user .sh file",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "evaluate": "ts-node src/generate_evaluate_commands.ts",
+    "register": "ts-node src/generate_register_commands.ts",
+    "invite": "ts-node src/generate_invite_commands.ts",
+    "get-user": "ts-node src/generate_get_user_commands.ts",
+    "all": "npm run dev && npm run evaluate && npm run register && npm run invite && npm run get-user"
+  },
+  "keywords": [
+    "script",
+    "generator"
+  ],
+  "author": "siva kella",
+  "license": "ISC",
+  "dependencies": {
+    "node": "^20.19.6",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

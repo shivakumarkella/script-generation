@@ -1,0 +1,9 @@
+dhc-utils user get-user -e kathy.lehr@hicuityhealth.com
+
+dhc-utils user get-user -e romona.green@hicuityhealth.com
+
+dhc-utils user get-user -e daneen.gramz@hicuityhealth.com
+
+dhc-utils user get-user -e emily.hogancamp@hicuityhealth.com
+
+dhc-utils user get-user -e tracy.reeder@hicuityhealth.com

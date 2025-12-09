@@ -1,0 +1,59 @@
+dhc-utils auth user-roles add --user-name kathy.lehr@hicuityhealth.com --template-id 61 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name kathy.lehr@hicuityhealth.com --template-id 33 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name kathy.lehr@hicuityhealth.com --template-id 50 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name kathy.lehr@hicuityhealth.com --template-id 49 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name kathy.lehr@hicuityhealth.com --template-id 78 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name kathy.lehr@hicuityhealth.com --template-id 79 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name romona.green@hicuityhealth.com --template-id 61 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name romona.green@hicuityhealth.com --template-id 33 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name romona.green@hicuityhealth.com --template-id 50 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name romona.green@hicuityhealth.com --template-id 49 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name romona.green@hicuityhealth.com --template-id 78 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name romona.green@hicuityhealth.com --template-id 79 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name daneen.gramz@hicuityhealth.com --template-id 61 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name daneen.gramz@hicuityhealth.com --template-id 33 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name daneen.gramz@hicuityhealth.com --template-id 50 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name daneen.gramz@hicuityhealth.com --template-id 49 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name daneen.gramz@hicuityhealth.com --template-id 78 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name daneen.gramz@hicuityhealth.com --template-id 79 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name emily.hogancamp@hicuityhealth.com --template-id 61 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name emily.hogancamp@hicuityhealth.com --template-id 33 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name emily.hogancamp@hicuityhealth.com --template-id 50 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name emily.hogancamp@hicuityhealth.com --template-id 49 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name emily.hogancamp@hicuityhealth.com --template-id 78 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name emily.hogancamp@hicuityhealth.com --template-id 79 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name tracy.reeder@hicuityhealth.com --template-id 61 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name tracy.reeder@hicuityhealth.com --template-id 33 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name tracy.reeder@hicuityhealth.com --template-id 50 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name tracy.reeder@hicuityhealth.com --template-id 49 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name tracy.reeder@hicuityhealth.com --template-id 78 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"
+
+dhc-utils auth user-roles add --user-name tracy.reeder@hicuityhealth.com --template-id 79 --template-values "{\"institutionId\":\"IN-ADIHEALTH\",\"programId\":\"PRG-ADIHEALTHA\"}"

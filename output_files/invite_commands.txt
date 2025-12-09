@@ -1,0 +1,9 @@
+dhc-utils user invite-user -e kathy.lehr@hicuityhealth.com -n "kathy.lehr" -r https://aaa.qa.care.analog.com/ | jq
+
+dhc-utils user invite-user -e romona.green@hicuityhealth.com -n "romona.green" -r https://aaa.qa.care.analog.com/ | jq
+
+dhc-utils user invite-user -e daneen.gramz@hicuityhealth.com -n "daneen.gramz" -r https://aaa.qa.care.analog.com/ | jq
+
+dhc-utils user invite-user -e emily.hogancamp@hicuityhealth.com -n "emily.hogancamp" -r https://aaa.qa.care.analog.com/ | jq
+
+dhc-utils user invite-user -e tracy.reeder@hicuityhealth.com -n "tracy.reeder" -r https://aaa.qa.care.analog.com/ | jq
